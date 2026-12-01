@@ -427,3 +427,7 @@ dialog .acoes { display: flex; gap: 10px; }
 .autor .autor-foto img { border-radius: 50%; }
 .autor .autor-foto .autor-inicial { color: #fff; font-size: 1.6rem; }
 .selo-scorecard { display: block; border: 0; margin-top: 16px; max-width: 100%; background: #fff; border-radius: 10px; }
+/* Página da vaga (vaga-render.js monta o HTML no navegador; sem style="" por causa da CSP) */
+.vaga-titulo { margin-top: 12px; }
+.chamada.chamada-vaga { margin-top: 40px; padding: 32px; }
+.chamada-vaga-titulo { font-size: 1.4rem; margin-top: 0; }

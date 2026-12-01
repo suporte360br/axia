@@ -41,10 +41,10 @@ const PADRAO = [
 
 const AVISO_GOLPE = 'A AXIA não cobra taxas de candidatos em nenhuma etapa do processo seletivo. Desconfie de qualquer pedido de pagamento em nosso nome.';
 
-module.exports = ({ pagina, trilha, esc, icones, SITE, NOME, EMAIL, vagas = [] }) => {
+module.exports = ({ pagina, trilha, esc, icones, SITE, NOME, EMAIL, SUPABASE_JS, vagas = [] }) => {
   const p = {};
   const SCRIPTS = `<script src="/assets/js/config.js?v=${hash('assets/js/config.js')}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" defer></script>
+  <script src="${SUPABASE_JS}" defer></script>
   <script src="/assets/js/vaga-render.js?v=${hash('assets/js/vaga-render.js')}" defer></script>
   <script src="/assets/js/recrutamento.js?v=${hash('assets/js/recrutamento.js')}" defer></script>
   `;
@@ -222,7 +222,7 @@ ${gestao ? '' : `
         <div id="lista-vagas" aria-live="polite">${vagas.length
           ? `<div class="grade grade-3">${vagas.map(v => R.cartaoVaga(v, true)).join('\n      ')}</div>`
           : '<p class="carregando">Carregando vagas…</p>'}</div>
-        <script>window.AXIA_VAGAS_ESTATICAS = ${JSON.stringify(vagas.map(v => v.slug))};</script>
+        <script type="application/json" id="vagas-estaticas">${JSON.stringify(vagas.map(v => v.slug))}</script>
         <noscript><p>Para ver as vagas, ative o JavaScript do navegador ou escreva para <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></noscript>
         <template id="sem-vagas">
           <div class="vazio">
@@ -304,7 +304,7 @@ ${gestao ? '' : `
     <article class="artigo vaga-publica">
       ${t.html}
       <div id="vaga" aria-live="polite"><p class="carregando">Carregando a vaga…</p></div>
-      <script>window.AXIA_VAGAS_ESTATICAS = ${JSON.stringify(vagas.map(v => v.slug))};</script>
+      <script type="application/json" id="vagas-estaticas">${JSON.stringify(vagas.map(v => v.slug))}</script>
       <p class="aviso">${AVISO_GOLPE}</p>
       <p><a href="/recrutamento/">← Ver todas as vagas</a></p>
     </article>`

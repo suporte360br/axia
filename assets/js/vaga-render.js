@@ -58,7 +58,7 @@
     return `
       <span class="tag">${esc(vg.area)}</span>
       ${vg.afirmativa && vg.afirmativa !== 'Não' ? `<span class="tag tag-afirmativa">Vaga afirmativa: ${esc(vg.afirmativa)}</span>` : ''}
-      <h1 style="margin-top:12px">${esc(v.titulo)}</h1>
+      <h1 class="vaga-titulo">${esc(v.titulo)}</h1>
       <p class="meta">${esc(e.nome)}${v.publicada_em ? ` · Publicada em <time datetime="${dataISO(v.publicada_em)}">${dataLonga(v.publicada_em)}</time>` : ''}</p>
       <dl class="ficha">${ficha.map(([t, x]) => `<div><dt>${t}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
       <h2>Sobre a vaga</h2>
@@ -81,8 +81,8 @@
       ${(r.beneficios || []).length ? `<h2>Benefícios</h2>${lista(r.beneficios)}` : ''}
       <h2>Processo seletivo</h2>
       ${(pr.etapas || []).length ? `<ol>${pr.etapas.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
-      <div class="chamada" style="margin-top:40px;padding:32px">
-        <div><h2 style="font-size:1.4rem;margin-top:0">Quer se candidatar?</h2>
+      <div class="chamada chamada-vaga">
+        <div><h2 class="chamada-vaga-titulo">Quer se candidatar?</h2>
           <p>${site ? 'A inscrição é feita no site da empresa.' : `Envie o currículo em PDF com o código <strong>${esc(v.codigo)}</strong> no assunto.`}</p></div>
         ${site ? `<a class="botao botao-laranja" href="${esc(pr.link)}" target="_blank" rel="noopener nofollow">Candidatar-se</a>`
           : `<a class="botao botao-laranja" href="mailto:${EMAIL}?subject=${assunto}">Candidatar-se</a>`}

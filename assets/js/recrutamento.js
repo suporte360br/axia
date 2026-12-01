@@ -289,8 +289,9 @@
 
   // ---------------- Exibição da vaga (vaga-render.js) ----------------
   const { salarioTexto, localTexto, urlVaga, cartaoVaga, vagaHTML, jsonLdVaga, metaVaga } = window.AXRender;
-  // Vagas que já têm página fixa no site (lista gravada pelo gerador na página)
-  const estaticas = new Set(window.AXIA_VAGAS_ESTATICAS || []);
+  // Vagas que já têm página fixa no site (lista em JSON gravada pelo gerador na página; sem script inline, por causa da CSP)
+  const dadosEstaticas = document.getElementById('vagas-estaticas');
+  const estaticas = new Set(dadosEstaticas ? JSON.parse(dadosEstaticas.textContent) : []);
 
   // Descritivo em texto, para o envio por e-mail
   function textoVaga(d, c) {

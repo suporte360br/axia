@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://sodztpnfelmntvnbmzff.supabase.co; frame-src https://scores.securityscorecard.io; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vaga | AXIA</title>
   <meta name="description" content="Vaga em segurança da informação e tecnologia publicada pela AXIA.">
@@ -29,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=997a786c">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8df57f23">
   
 </head>
 <body data-pagina="vaga">
@@ -61,7 +63,7 @@
     <article class="artigo vaga-publica">
       <nav class="trilha" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/recrutamento/">Vagas e carreiras</a></li><li aria-current="page">Vaga</li></ol></nav>
       <div id="vaga" aria-live="polite"><p class="carregando">Carregando a vaga…</p></div>
-      <script>window.AXIA_VAGAS_ESTATICAS = [];</script>
+      <script type="application/json" id="vagas-estaticas">[]</script>
       <p class="aviso">A AXIA não cobra taxas de candidatos em nenhuma etapa do processo seletivo. Desconfie de qualquer pedido de pagamento em nosso nome.</p>
       <p><a href="/recrutamento/">← Ver todas as vagas</a></p>
     </article>
@@ -105,8 +107,8 @@
   </footer>
   <script src="/assets/js/config.js?v=c19c2673"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" defer></script>
-  <script src="/assets/js/vaga-render.js?v=26443072" defer></script>
-  <script src="/assets/js/recrutamento.js?v=699f5708" defer></script>
+  <script src="/assets/js/vaga-render.js?v=f5d2bc34" defer></script>
+  <script src="/assets/js/recrutamento.js?v=f9db2ae8" defer></script>
   <script src="/assets/js/main.js?v=91bf4062" defer></script>
 </body>
 </html>

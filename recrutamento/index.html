@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://sodztpnfelmntvnbmzff.supabase.co; frame-src https://scores.securityscorecard.io; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vagas e carreiras em tecnologia, segurança da informação e dados | AXIA</title>
   <meta name="description" content="Vagas em tecnologia, segurança da informação e dados selecionadas pela AXIA. Veja as oportunidades abertas e cadastre seu currículo no banco de talentos.">
@@ -29,8 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=997a786c">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8df57f23">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://axia.net.br/"},{"@type":"ListItem","position":2,"name":"Vagas e carreiras","item":"https://axia.net.br/recrutamento/"}]}</script>
+  <link rel="stylesheet" href="/assets/css/estilos-inline.css?v=8f85c2da">
 </head>
 <body data-pagina="vagas">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -63,7 +66,7 @@
         <nav class="trilha" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li aria-current="page">Vagas e carreiras</li></ol></nav>
         <h1>Vagas e carreiras</h1>
         <p>Oportunidades em tecnologia, segurança da informação e dados, em contratação direta, alocação e squads. Encontre a sua próxima posição ou cadastre-se no banco de talentos da AXIA.</p>
-        <div class="acoes" style="margin-top:24px">
+        <div class="acoes ei-062d4a8">
           <a class="botao botao-laranja" href="#vagas">Ver vagas abertas</a>
           <a class="botao botao-contorno" href="#banco-de-talentos">Enviar currículo</a>
         </div>
@@ -79,7 +82,7 @@
           <p>Abra a vaga para ver os requisitos completos e se candidatar.</p>
         </div>
         <div id="lista-vagas" aria-live="polite"><p class="carregando">Carregando vagas…</p></div>
-        <script>window.AXIA_VAGAS_ESTATICAS = [];</script>
+        <script type="application/json" id="vagas-estaticas">[]</script>
         <noscript><p>Para ver as vagas, ative o JavaScript do navegador ou escreva para <a href="mailto:contato@axia.net.br">contato@axia.net.br</a>.</p></noscript>
         <template id="sem-vagas">
           <div class="vazio">
@@ -128,7 +131,7 @@
           <div class="etapa"><span class="num destaque">03</span><h3>Publicamos</h3><p>Aprovada, a vaga ganha uma página própria neste portal, preparada para as buscas de vagas do Google.</p></div>
           <div class="etapa"><span class="num destaque">04</span><h3>Divulgamos</h3><p>Compartilhamos com a nossa rede de profissionais e, se combinado, fazemos a triagem dos currículos.</p></div>
         </div>
-        <p class="acoes-chamada" style="margin-top:32px">
+        <p class="acoes-chamada ei-4b015fc">
           <a class="botao botao-laranja" href="/recrutamento/anunciar-vaga/">Anunciar uma vaga</a>
           <a class="botao botao-claro" href="/servicos/recrutamento-e-selecao/">Conhecer o recrutamento AXIA</a>
         </p>
@@ -184,8 +187,8 @@
   </footer>
   <script src="/assets/js/config.js?v=c19c2673"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" defer></script>
-  <script src="/assets/js/vaga-render.js?v=26443072" defer></script>
-  <script src="/assets/js/recrutamento.js?v=699f5708" defer></script>
+  <script src="/assets/js/vaga-render.js?v=f5d2bc34" defer></script>
+  <script src="/assets/js/recrutamento.js?v=f9db2ae8" defer></script>
   <script src="/assets/js/main.js?v=91bf4062" defer></script>
 </body>
 </html>
