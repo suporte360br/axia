@@ -68,7 +68,7 @@ const CSP = [
   'font-src https://fonts.gstatic.com',
   "img-src 'self' data:",
   "connect-src 'self' " + SUPABASE,
-  'frame-src https://scores.securityscorecard.io',
+  "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -202,9 +202,7 @@ ${gestao ? rodapeGestao() : `  <footer class="rodape">
       <div class="colunas">
         <div>
           <img class="logo-rodape" src="/assets/img/simbolo-300.webp" alt="Símbolo da AXIA" width="96" height="77" loading="lazy">
-          <p>Recrutamento e seleção, alocação de profissionais e squads especializados em tecnologia, segurança da informação e dados. O talento certo, a equipe ideal e o resultado que o seu negócio precisa.</p>
-          <iframe class="selo-scorecard" src="https://scores.securityscorecard.io/security-rating/badge/axia.net.br" width="256" height="100" title="Nota de segurança da AXIA no SecurityScorecard" loading="lazy" referrerpolicy="no-referrer"></iframe>
-        </div>
+          <p>Recrutamento e seleção, alocação de profissionais e squads especializados em tecnologia, segurança da informação e dados. O talento certo, a equipe ideal e o resultado que o seu negócio precisa.</p>        </div>
         <div>
           <h2>Soluções</h2>
           <ul>
