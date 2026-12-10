@@ -107,7 +107,15 @@
     // Login dos gestores
     async enviarCodigo(celular, canal) {
       if (DEMO) return;
-      const { error } = await sb.auth.signInWithOtp({ phone: '+' + celular, options: { channel: canal, shouldCreateUser: true } });
+      // CAPTCHA (Turnstile): só age se o widget estiver na página
+      const opcoes = { channel: canal, shouldCreateUser: true };
+      if (document.querySelector('.cf-turnstile')) {
+        const t = window.turnstile && window.turnstile.getResponse();
+        if (!t) throw new Error('Marque a verificação "não sou um robô" antes de pedir o código.');
+        opcoes.captchaToken = t;
+      }
+      const { error } = await sb.auth.signInWithOtp({ phone: '+' + celular, options: opcoes });
+      if (document.querySelector('.cf-turnstile') && window.turnstile) window.turnstile.reset();
       if (error) throw error;
     },
     async confirmarCodigo(celular, codigo) {
@@ -207,6 +215,7 @@
     const m = (e && e.message) || String(e);
     if ((e && e.code === 'sms_send_failed') || /sending|provider/i.test(m)) return `Não foi possível enviar o código agora. Tente de novo em alguns minutos ou escreva para ${EMAIL}.`;
     if (/not.*(allowed|cadastrado)|signups not allowed|403/i.test(m)) return 'Este celular não está cadastrado como gestor da AXIA.';
+    if (/captcha/i.test(m)) return 'A verificação "não sou um robô" falhou. Tente de novo.';
     if (/expired|invalid.*(otp|token)|token/i.test(m)) return 'Código inválido ou expirado. Peça um novo código.';
     if (/rate|too many|seconds/i.test(m)) return 'Muitas tentativas. Aguarde um minuto e tente de novo.';
     if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem conexão com o servidor. Confira a internet e tente de novo.';

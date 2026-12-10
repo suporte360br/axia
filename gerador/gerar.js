@@ -60,15 +60,16 @@ const jsonSeguro = o => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g,
 // Content Security Policy (o GitHub Pages não permite cabeçalhos HTTP, por isso vai em <meta>).
 // Sem 'unsafe-inline': nada de <script> inline, on...="" nem style="" no HTML final (ver semEstiloInline abaixo).
 const SUPABASE = 'https://sodztpnfelmntvnbmzff.supabase.co';
-const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
+const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const TS = require('./turnstile');
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' " + SUPABASE_JS,
+  "script-src 'self' " + SUPABASE_JS + (TS.TURNSTILE_SITEKEY ? ' ' + TS.TURNSTILE : ''),
   "style-src 'self' https://fonts.googleapis.com",
   'font-src https://fonts.gstatic.com',
   "img-src 'self' data:",
   "connect-src 'self' " + SUPABASE,
-  "frame-src 'none'",
+  TS.TURNSTILE_SITEKEY ? 'frame-src ' + TS.TURNSTILE : "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

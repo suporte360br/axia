@@ -44,11 +44,12 @@ const AVISO_GOLPE = 'A AXIA não cobra taxas de candidatos em nenhuma etapa do p
 module.exports = ({ pagina, trilha, esc, icones, SITE, NOME, EMAIL, SUPABASE_JS, vagas = [] }) => {
   const p = {};
   const SCRIPTS = `<script src="/assets/js/config.js?v=${hash('assets/js/config.js')}"></script>
-  <script src="${SUPABASE_JS}" defer></script>
+  <script src="${SUPABASE_JS}" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="/assets/js/vaga-render.js?v=${hash('assets/js/vaga-render.js')}" defer></script>
   <script src="/assets/js/recrutamento.js?v=${hash('assets/js/recrutamento.js')}" defer></script>
   `;
-  const SCRIPTS_GESTAO = SCRIPTS + `<script src="/assets/js/gestao.js?v=${hash('assets/js/gestao.js')}" defer></script>
+  const TS = require('./turnstile');
+  const SCRIPTS_GESTAO = SCRIPTS + TS.CAPTCHA_JS + `<script src="/assets/js/gestao.js?v=${hash('assets/js/gestao.js')}" defer></script>
   `;
 
   const op = (itens, vazio) => (vazio ? '<option value="">Selecione</option>' : '') +
@@ -391,6 +392,7 @@ ${gestao ? '' : `
             <label><input type="radio" name="canal" value="whatsapp"> WhatsApp</label>
             <label><input type="radio" name="canal" value="sms" checked> SMS</label>
           </fieldset>
+          ${TS.CAPTCHA_HTML}
           <button class="botao botao-primario" type="submit">Receber código</button>
         </form>
         <form id="passo-codigo" class="formulario login-form" hidden>
