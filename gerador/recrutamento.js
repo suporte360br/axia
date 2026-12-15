@@ -191,7 +191,7 @@ ${gestao ? '' : `
     const corpoBanco = encodeURIComponent('Olá, quero entrar no banco de talentos da AXIA.\n\nÁrea de atuação:\nSenioridade:\nCidade e estado:\nModelo de trabalho preferido (presencial, híbrido, remoto):\nPretensão salarial:\nLinkedIn:\n\nCurrículo em PDF anexado.\n\nAutorizo a AXIA a manter meu currículo no banco de talentos para me indicar a oportunidades compatíveis. Posso pedir a exclusão a qualquer momento.');
     p['recrutamento/index.html'] = pagina({
       caminho: '/recrutamento/',
-      titulo: 'Vagas e carreiras em tecnologia, segurança da informação e dados',
+      titulo: 'Vagas em tecnologia, segurança e dados',
       descricao: 'Vagas em tecnologia, segurança da informação e dados selecionadas pela AXIA. Veja as oportunidades abertas e cadastre seu currículo no banco de talentos.',
       jsonld: vagas.length ? [t.ld, {
         '@context': 'https://schema.org', '@type': 'ItemList', name: 'Vagas abertas',

@@ -35,7 +35,7 @@ const AUTOR = { ...SOCIOS[0], url: '/sobre/#rogerio-gomes' };
 const AUTOR_LD = socioLD(AUTOR);
 
 // Data da última mudança no texto da política de privacidade (fixa, para o site não mudar a cada geração)
-const PRIVACIDADE_ATUALIZADA = '2026-11-18';
+const PRIVACIDADE_ATUALIZADA = '2026-12-15';
 
 // Vagas aprovadas no Supabase: buscar-vagas.js atualiza vagas-publicas.json (sem conexão, fica o anterior)
 // SEM_BUSCA=1 gera sem consultar o banco (usa o vagas-publicas.json atual; útil para testes)
@@ -52,6 +52,7 @@ const vagasPublicas = (fs.existsSync(ARQ_VAGAS) ? JSON.parse(fs.readFileSync(ARQ
 const hash = f => { const b = fs.readFileSync(path.join(RAIZ, f)); return crypto.createHash('md5').update(/\.(css|js)$/.test(f) ? b.toString('utf8').replace(/\r\n/g, '\n') : b).digest('hex').slice(0, 8); };
 const V_CSS = hash('assets/css/style.css');
 const V_JS = hash('assets/js/main.js');
+const V_QUADRO = hash('assets/js/anti-quadro.js');
 const V_ICO = hash('favicon.ico');
 
 // JSON para dentro de <script>: escapa < > & (e separadores de linha) para que dados enviados por terceiros,
@@ -65,8 +66,8 @@ const TS = require('./turnstile');
 const CSP = [
   "default-src 'self'",
   "script-src 'self' " + SUPABASE_JS + (TS.TURNSTILE_SITEKEY ? ' ' + TS.TURNSTILE : ''),
-  "style-src 'self' https://fonts.googleapis.com",
-  'font-src https://fonts.gstatic.com',
+  "style-src 'self'",
+  "font-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self' " + SUPABASE,
   TS.TURNSTILE_SITEKEY ? 'frame-src ' + TS.TURNSTILE : "frame-src 'none'",
@@ -115,7 +116,7 @@ const MENU = [
 const topoGestao = () => `  <header class="topo topo-gestao">
     <div class="container">
       <a class="marca" href="/gestao/painel/" aria-label="Gestão de vagas da AXIA">
-        <img src="/assets/img/logo.png" alt="AXIA" width="62" height="52"><span class="area-nome">Gestão de vagas</span>
+        <img src="/assets/img/logo.webp" alt="AXIA" width="62" height="52"><span class="area-nome">Gestão de vagas</span>
       </a>
       <nav class="menu-gestao" aria-label="Gestão" data-so-logado hidden>
         <a href="/gestao/painel/">Vagas</a>
@@ -140,7 +141,7 @@ function pagina({ caminho, titulo, descricao, conteudo, imagem = 'og.jpg', tipo 
   }).join('\n          ');
   const ld = jsonld.map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join('\n  ');
   return `<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR"${gestao ? ' class="anti-quadro"' : ''}>
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="${CSP}">
@@ -169,10 +170,8 @@ function pagina({ caminho, titulo, descricao, conteudo, imagem = 'og.jpg', tipo 
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=${V_ICO}">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=${V_ICO}">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
-  ${preload}<link rel="stylesheet" href="/assets/css/style.css?v=${V_CSS}">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  ${preload}<link rel="stylesheet" href="/assets/css/style.css?v=${V_CSS}">${gestao ? `\n  <script src="/assets/js/anti-quadro.js?v=${V_QUADRO}"></script>` : ''}
   ${ld}
 </head>
 <body${dataPagina ? ` data-pagina="${dataPagina}"` : ''}>
@@ -180,7 +179,7 @@ function pagina({ caminho, titulo, descricao, conteudo, imagem = 'og.jpg', tipo 
 ${gestao ? topoGestao() : `  <header class="topo">
     <div class="container">
       <a class="marca" href="/" aria-label="${NOME}, página inicial">
-        <img src="/assets/img/logo.png" alt="AXIA" width="62" height="52">
+        <img src="/assets/img/logo.webp" alt="AXIA" width="62" height="52">
       </a>
       <button class="botao-menu" aria-expanded="false" aria-controls="menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu
@@ -318,8 +317,8 @@ const paginas = {};
 // Início
 paginas['index.html'] = pagina({
   caminho: '/',
-  titulo: 'AXIA | Recrutamento, alocação de profissionais e squads em tecnologia',
-  descricao: 'Recrutamento e seleção, alocação de profissionais e squads especializados em tecnologia, segurança da informação e dados. O talento certo para o seu negócio.',
+  titulo: 'AXIA | Recrutamento, alocação e squads de TI',
+  descricao: 'Recrutamento e seleção, alocação de profissionais e squads especializados em tecnologia, segurança da informação e dados.',
   preload: '<link rel="preload" as="image" href="/assets/img/simbolo.webp" imagesrcset="/assets/img/simbolo-300.webp 300w, /assets/img/simbolo.webp 600w" imagesizes="(max-width: 760px) 70vw, 480px">\n  ',
   jsonld: [ORG, {
     '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: NOME, inLanguage: 'pt-BR', publisher: { '@id': SITE + '/#organizacao' }
@@ -445,7 +444,7 @@ paginas['index.html'] = pagina({
   const t = trilha([['/', 'Início'], ['/servicos/', 'Soluções']]);
   paginas['servicos/index.html'] = pagina({
     caminho: '/servicos/',
-    titulo: 'Soluções: recrutamento e seleção, alocação de profissionais e squads',
+    titulo: 'Soluções: recrutamento, alocação e squads de TI',
     descricao: 'Recrutamento e seleção especializados, alocação de profissionais e squads de tecnologia, segurança da informação, dados e projetos.',
     jsonld: [t.ld, {
       '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soluções da AXIA',
@@ -580,7 +579,7 @@ for (const sv of servicos) {
   const t = trilha([['/', 'Início'], ['/areas-de-especializacao/', 'Áreas de especialização']]);
   paginas['areas-de-especializacao/index.html'] = pagina({
     caminho: '/areas-de-especializacao/',
-    titulo: 'Áreas de especialização: tecnologia, segurança da informação e dados',
+    titulo: 'Áreas: tecnologia, segurança da informação e dados',
     descricao: 'Profissionais de segurança da informação, desenvolvimento, cloud e DevOps, dados e IA, projetos e privacidade para recrutamento, alocação e squads.',
     jsonld: [t.ld],
     conteudo: `
@@ -608,7 +607,7 @@ for (const sv of servicos) {
   const t = trilha([['/', 'Início'], ['/por-que-a-axia/', 'Por que a AXIA']]);
   paginas['por-que-a-axia/index.html'] = pagina({
     caminho: '/por-que-a-axia/',
-    titulo: 'Por que contratar a AXIA: especialização, agilidade e flexibilidade',
+    titulo: 'Por que contratar a AXIA',
     descricao: 'Mais do que encontrar profissionais: a AXIA conecta talentos, conhecimento e resultados, com seleção técnica e modelos flexíveis de contratação.',
     jsonld: [t.ld],
     conteudo: `
@@ -658,7 +657,7 @@ for (const sv of servicos) {
   const aceite = `<label class="confirma"><input type="checkbox" required> <span>Concordo que a AXIA use estes dados para responder à solicitação (veja a <a href="/privacidade/">política de privacidade</a>).</span></label>`;
   paginas['empresas/index.html'] = pagina({
     caminho: '/empresas/',
-    titulo: 'Para empresas: solicite profissionais, squads ou anuncie vagas',
+    titulo: 'Para empresas: solicite profissionais e squads',
     descricao: 'Solicite profissionais especializados, monte um squad ou anuncie uma vaga. A AXIA retorna em dias úteis com uma proposta para a sua empresa.',
     jsonld: [t.ld],
     conteudo: `
@@ -734,7 +733,7 @@ for (const sv of servicos) {
   const t = trilha([['/', 'Início'], ['/sobre/', 'Sobre']]);
   paginas['sobre/index.html'] = pagina({
     caminho: '/sobre/',
-    titulo: 'Sobre a AXIA: recrutamento, alocação e squads em tecnologia',
+    titulo: 'Sobre a AXIA: talentos e squads em tecnologia',
     descricao: 'Conheça a AXIA, parceira estratégica em recrutamento e seleção, alocação de profissionais e squads especializados em tecnologia, segurança e dados.',
     jsonld: [t.ld, { ...ORG, founder: SOCIOS.map(s => ({ '@id': `${SITE}/sobre/#${s.id}` })) }, ...SOCIOS.map(s => ({ '@context': 'https://schema.org', ...socioLD(s), description: s.bio }))],
     conteudo: `
@@ -792,7 +791,7 @@ for (const sv of servicos) {
   const t = trilha([['/', 'Início'], ['/contato/', 'Contato']]);
   paginas['contato/index.html'] = pagina({
     caminho: '/contato/',
-    titulo: 'Fale com a AXIA: recrutamento, alocação de profissionais e squads',
+    titulo: 'Contato: recrutamento, alocação e squads',
     descricao: 'Fale com a AXIA sobre recrutamento e seleção, alocação de profissionais, squads especializados ou vagas. E-mail: contato@axia.net.br.',
     jsonld: [t.ld, { '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE + '/contato/', about: { '@id': SITE + '/#organizacao' } }],
     conteudo: `
@@ -844,7 +843,7 @@ Object.assign(paginas, require('./recrutamento')({ pagina, trilha, esc, icones, 
   const temas = [...new Set(ordenadas.map(m => m.tema))];
   paginas['blog/index.html'] = pagina({
     caminho: '/blog/',
-    titulo: 'Blog: recrutamento, alocação e equipes de tecnologia',
+    titulo: 'Blog: contratação e equipes de tecnologia',
     descricao: 'Guias práticos sobre como contratar profissionais de tecnologia e segurança, alocação de profissionais, squads, recrutamento executivo e LGPD no RH.',
     jsonld: [t.ld, {
       '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog AXIA', url: SITE + '/blog/', inLanguage: 'pt-BR',
@@ -954,8 +953,8 @@ for (const m of ordenadas) {
       <p>Não vendemos nem compartilhamos dados com terceiros para fins de marketing. Eles podem ser compartilhados apenas quando necessário para o serviço, como com a empresa contratante de um processo seletivo, ou por obrigação legal.</p>
       <h2>Seus direitos</h2>
       <p>Você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, escrevendo para <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-      <h2>Fontes externas</h2>
-      <p>As fontes tipográficas do site são carregadas do Google Fonts, que pode registrar o endereço IP do visitante conforme a política do Google.</p>
+      <h2>Serviços externos</h2>
+      <p>As fontes tipográficas são servidas pelo próprio site. As páginas de vagas, de anúncio de vagas e a área de gestão carregam a biblioteca do Supabase pela rede jsDelivr e se comunicam com o banco de dados no Supabase; esses serviços recebem o endereço IP do visitante para entregar o conteúdo.</p>
     </article>`
   });
 }

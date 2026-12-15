@@ -12,7 +12,7 @@ exports.servicos = [
     slug: 'recrutamento-e-selecao',
     icone: 'pessoas',
     nome: 'Recrutamento e Seleção',
-    titulo: 'Recrutamento e seleção especializados em tecnologia, segurança e dados',
+    titulo: 'Recrutamento e seleção em tecnologia e segurança',
     descricao: 'Recrutamento e seleção especializados: hunting, avaliação técnica e comportamental e shortlist qualificada de profissionais de tecnologia, segurança e dados.',
     chamada: 'Encontramos os profissionais certos para os desafios do seu negócio.',
     cartao: {
@@ -59,7 +59,7 @@ exports.servicos = [
     slug: 'alocacao-de-profissionais',
     icone: 'maleta',
     nome: 'Alocação de Profissionais',
-    titulo: 'Alocação de profissionais especializados e staff augmentation em TI',
+    titulo: 'Alocação de profissionais e staff augmentation em TI',
     descricao: 'Alocação de profissionais de tecnologia, segurança e dados: dedicada, parcial, por projeto, staff augmentation e executivos sob demanda.',
     chamada: 'O talento que sua empresa precisa, pelo tempo que precisar.',
     cartao: {
@@ -133,7 +133,7 @@ exports.servicos = [
     slug: 'squads-especializados',
     icone: 'grafico',
     nome: 'Squads Especializados',
-    titulo: 'Squads especializados: equipes de tecnologia, segurança e dados sob medida',
+    titulo: 'Squad dedicado e squads especializados em TI',
     descricao: 'Squads de segurança da informação, desenvolvimento, dados e projetos: equipes multidisciplinares, escaláveis e orientadas a resultados.',
     chamada: 'Equipes completas, integradas e prontas para transformar desafios em resultados.',
     cartao: {

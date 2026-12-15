@@ -1,0 +1,4 @@
+Contact: mailto:contato@axia.net.br
+Expires: 2027-12-15T23:59:59-03:00
+Preferred-Languages: pt, en
+Canonical: https://axia.net.br/.well-known/security.txt
