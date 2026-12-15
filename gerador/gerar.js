@@ -171,6 +171,7 @@ function pagina({ caminho, titulo, descricao, conteudo, imagem = 'og.jpg', tipo 
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=${V_ICO}">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   ${preload}<link rel="stylesheet" href="/assets/css/style.css?v=${V_CSS}">${gestao ? `\n  <script src="/assets/js/anti-quadro.js?v=${V_QUADRO}"></script>` : ''}
   ${ld}
 </head>
